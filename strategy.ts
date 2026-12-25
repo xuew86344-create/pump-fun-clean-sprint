@@ -1,18 +1,18 @@
 // Launch sniper with a rug filter for the pump.fun bonding-curve replay (agent-fun/replay/v2).
 //
-// Idea: most pump.fun launches are bundled by the creator's own wallets and dumped within
-// slots. The opening tape gives it away. This bot watches every coin from its CreateEvent and
-// only buys launches whose first slots look organic: exactly two non-creator buyers, the
-// creator's own buy no bigger than 0.5 SOL, and the creator has not sold. Entry must happen
-// within 3 slots of creation. After entry it averages in with adds on later batches (dips
-// included, down to -20% from the last add), takes profit at +30% over cost, cuts at -20%,
-// never holds past 60 slots, and exits immediately if the creator sells.
+// Most pump.fun launches are bundled by the creator's own wallets and dumped within slots;
+// the opening tape gives it away. This bot watches every coin from its CreateEvent and only
+// buys launches whose first slots look organic: exactly two non-creator buyers, the creator's
+// own buy no bigger than 0.5 SOL, and the creator has not sold. Entry must happen within
+// 3 slots of creation. After entry it averages in with adds on later batches (dips included,
+// down to -20% from the last add), takes profit at +30% over cost, cuts at -20%, never holds
+// past 60 slots, and exits immediately if the creator sells.
 //
 // Parameters came from offline sweeps on the kit's dev window, preferring flat regions of the
-// grid over single best cells. Dev window: net about +1.4 SOL on 10 SOL capital, 57 coins,
+// grid over single best cells. Dev window: net about +1.5 SOL on 10 SOL capital, 55 coins,
 // max drawdown about 11%. The final window is unseen data; that is a practice score, not a
-// forecast. Deterministic by construction: no clock, no randomness, no I/O, iteration only
-// over insertion-ordered maps fed by the batch stream.
+// forecast. Deterministic by construction: no clock, no randomness, no I/O; iteration only
+// over insertion-ordered maps fed by the batch stream, orders decided per batch.
 
 import { BPS, type Batch, type BotState, type OrderInput, type Pubkey } from './vendor/makefun-bot.ts';
 
